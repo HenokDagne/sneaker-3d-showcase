@@ -1,26 +1,136 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:where(.dark, .dark *, .force-dark, .force-dark *));
+
+:root,
+html.dark,
+.force-dark,
+html.light .force-dark {
+  --bg-page: #070709;
+  --bg-void: #070709;
+  --bg-surface: #0d1017;
+  --bg-vault: #0b0c0e;
+  --bg-cubby: #121318;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --bg-card-hover: rgba(255, 255, 255, 0.06);
+  --bg-elevated: #121318;
+  --bg-nav: rgba(7, 7, 9, 0.78);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --accent-crimson: #ff1e2d;
+  --glow-crimson: #e11d2e;
+  --accent-volt: #d4ff2a;
+  --accent-cyan: #38bdf8;
+  --accent-amber: #f59e0b;
+  --text-primary: #f8fafc;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --dot-grid: rgba(255, 255, 255, 0.16);
+  --scrollbar-track: #070709;
+  --scrollbar-thumb: #27272f;
+}
+
+html.light {
+  --bg-page: #f5f6f8;
+  --bg-void: #f5f6f8;
+  --bg-surface: #e8ecf2;
+  --bg-vault: #ebedf3;
+  --bg-cubby: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-card-hover: rgba(255, 255, 255, 1);
+  --bg-elevated: #ffffff;
+  --bg-nav: rgba(245, 246, 248, 0.86);
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.24);
+  --accent-crimson: #e11d2e;
+  --glow-crimson: #ff1e2d;
+  --accent-volt: #9fcc00;
+  --accent-cyan: #0284c7;
+  --accent-amber: #d97706;
+  --text-primary: #0b0d12;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --dot-grid: rgba(15, 23, 42, 0.15);
+  --scrollbar-track: #e8ecf2;
+  --scrollbar-thumb: #cbd5e1;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-page);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-plus-jakarta);
+  --font-display: var(--font-plus-jakarta);
+  --font-tech: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.28s ease, color 0.28s ease;
+}
+
+::selection {
+  background: rgba(255, 30, 45, 0.85);
+  color: #ffffff;
+}
+
+.text-stroke-solex {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.08);
+}
+
+.hero-dot-grid {
+  background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+  will-change: transform;
+}
+
+/* Custom theme-aware scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-crimson);
 }
